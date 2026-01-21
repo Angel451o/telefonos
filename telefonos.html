@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Catálogo Premium | TechVolt</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Syncopate:wght@400;700&family=Plus+Jakarta+Sans:wght@300;400;600;800&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+        :root {
+            --accent: #3b82f6;
+            --neon-pink: #f472b6;
+        }
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background-color: #020617;
+            color: #f8fafc;
+            overflow-x: hidden;
+        }
+        .font-header { font-family: 'Syncopate', sans-serif; }
+
+        .glass {
+            background: rgba(15, 23, 42, 0.6);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .phone-card {
+            transition: all 0.6s cubic-bezier(0.23, 1, 0.32, 1);
+        }
+
+        .phone-card:hover {
+            transform: translateY(-15px) scale(1.02);
+            border-color: var(--accent);
+            box-shadow: 0 20px 40px -10px rgba(59, 130, 246, 0.3);
+        }
+
+        .neon-text {
+            text-shadow: 0 0 10px rgba(59, 130, 246, 0.5);
+        }
+
+        .filter-btn.active {
+            background: var(--accent);
+            color: white;
+            box-shadow: 0 0 20px rgba(59, 130, 246, 0.4);
+        }
+
+        .gradient-bg {
+            background: radial-gradient(circle at 50% -20%, #1e3a8a 0%, #020617 80%);
+        }
+
+        @keyframes float {
+            0% { transform: translateY(0px); }
+            50% { transform: translateY(-10px); }
+            100% { transform: translateY(0px); }
+        }
+        .animate-float { animation: float 4s ease-in-out infinite; }
+
+        .image-placeholder {
+            background: linear-gradient(135deg, #1e293b 0%, #0f172a 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 2rem;
+        }
+    </style>
+</head>
+<body class="gradient-bg min-h-screen">
+
+    <!-- Navegación -->
+    <nav class="fixed top-0 w-full z-50 glass border-b border-white/5 py-4">
+        <div class="container mx-auto px-6 flex justify-between items-center">
+            <div class="flex items-center gap-3">
+                <div class="w-10 h-10 bg-blue-600 rounded-lg flex items-center justify-center animate-pulse">
+                    <i data-lucide="smartphone" class="text-white"></i>
+                </div>
+                <span class="font-header text-xl font-bold tracking-tighter uppercase italic">Tech<span class="text-blue-500">Volt</span></span>
+            </div>
+            <div class="flex gap-4">
+                <button class="glass p-3 rounded-full hover:bg-blue-600/20 transition-all">
+                    <i data-lucide="shopping-cart" class="w-5 h-5"></i>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Header / Banner -->
+    <header class="pt-32 pb-16 px-6 text-center">
+        <div class="container mx-auto max-w-4xl">
+            <h1 class="font-header text-4xl md:text-7xl font-bold mb-6 tracking-tighter leading-none uppercase">
+                Catálogo <br><span class="text-blue-500">Inteligente</span>
+            </h1>
+            <p class="text-gray-400 text-lg md:text-xl font-light max-w-2xl mx-auto">
+                Explora la colección más completa de dispositivos móviles. Filtrados por potencia, diseño y rendimiento.
+            </p>
+        </div>
+    </header>
+
+    <!-- Filtros -->
+    <section class="container mx-auto px-6 mb-12">
+        <div class="flex flex-wrap justify-center gap-4 py-6" id="filters">
+            <button class="filter-btn active px-8 py-3 rounded-full glass font-bold text-xs uppercase tracking-widest transition-all" data-brand="all">Todos</button>
+            <button class="filter-btn px-8 py-3 rounded-full glass font-bold text-xs uppercase tracking-widest transition-all" data-brand="apple">Apple</button>
+            <button class="filter-btn px-8 py-3 rounded-full glass font-bold text-xs uppercase tracking-widest transition-all" data-brand="samsung">Samsung</button>
+            <button class="filter-btn px-8 py-3 rounded-full glass font-bold text-xs uppercase tracking-widest transition-all" data-brand="google">Google</button>
+            <button class="filter-btn px-8 py-3 rounded-full glass font-bold text-xs uppercase tracking-widest transition-all" data-brand="xiaomi">Xiaomi</button>
+        </div>
+    </section>
+
+    <!-- Grid de Productos -->
+    <main class="container mx-auto px-6 pb-24">
+        <div id="phone-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-8">
+            <!-- Los productos se inyectan mediante JS -->
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="py-12 glass border-t border-white/5">
+        <div class="container mx-auto px-6 text-center">
+            <p class="text-gray-500 font-header text-[10px] tracking-[0.4em] uppercase">TechVolt © 2026 - El futuro en tu mano</p>
+        </div>
+    </footer>
+
+    <script>
+        // Datos del Catálogo
+        const phones = [
+            { id: 1, name: "iPhone 15 Pro Max", brand: "apple", price: 1199, specs: "Chip A17 Pro, Titanio", color: "Azul" },
+            { id: 2, name: "Galaxy S24 Ultra", brand: "samsung", price: 1299, specs: "Snapdragon 8 Gen 3, S-Pen", color: "Gris" },
+            { id: 3, name: "Pixel 8 Pro", brand: "google", price: 999, specs: "Google Tensor G3, IA Avanzada", color: "Obsidiana" },
+            { id: 4, name: "Xiaomi 14 Ultra", brand: "xiaomi", price: 1099, specs: "Leica Optics, Carga 90W", color: "Negro" },
+            { id: 5, name: "iPhone 15", brand: "apple", price: 799, specs: "Chip A16 Bionic, USB-C", color: "Verde" },
+            { id: 6, name: "Galaxy Z Fold5", brand: "samsung", price: 1799, specs: "Pantalla Plegable, Multitarea", color: "Crema" },
+            { id: 7, name: "Google Pixel 7a", brand: "google", price: 499, specs: "Compacto y Potente", color: "Nieve" },
+            { id: 8, name: "Xiaomi Redmi Note 13", brand: "xiaomi", price: 299, specs: "Pantalla AMOLED 120Hz", color: "Azul" },
+        ];
+
+        const phoneGrid = document.getElementById('phone-grid');
+        const filterBtns = document.querySelectorAll('.filter-btn');
+
+        // Función para renderizar el catálogo
+        function renderPhones(filterBrand = 'all') {
+            phoneGrid.innerHTML = '';
+            
+            const filteredPhones = filterBrand === 'all' 
+                ? phones 
+                : phones.filter(p => p.brand === filterBrand);
+
+            filteredPhones.forEach(phone => {
+                const card = document.createElement('div');
+                card.className = 'phone-card glass p-6 rounded-[2.5rem] flex flex-col group animate-in fade-in zoom-in duration-500';
+                
+                card.innerHTML = `
+                    <div class="image-placeholder aspect-[4/5] mb-6 relative overflow-hidden">
+                        <i data-lucide="smartphone" class="w-20 h-20 text-blue-500/20 animate-float"></i>
+                        <span class="absolute top-4 right-4 bg-blue-600 text-white text-[10px] font-black px-3 py-1 rounded-full uppercase tracking-tighter">${phone.brand}</span>
+                    </div>
+                    <div class="flex-grow">
+                        <h3 class="text-2xl font-black mb-2 uppercase tracking-tight italic">${phone.name}</h3>
+                        <p class="text-gray-500 text-sm mb-4 leading-relaxed">${phone.specs}</p>
+                    </div>
+                    <div class="flex justify-between items-center mt-6 pt-6 border-t border-white/5">
+                        <div class="flex flex-col">
+                            <span class="text-[10px] text-gray-500 uppercase font-bold tracking-widest">Desde</span>
+                            <span class="text-2xl font-black text-blue-400 neon-text">$${phone.price}</span>
+                        </div>
+                        <button class="bg-white text-black p-4 rounded-2xl hover:bg-blue-600 hover:text-white transition-all shadow-lg group-hover:rotate-12">
+                            <i data-lucide="plus" class="w-6 h-6"></i>
+                        </button>
+                    </div>
+                `;
+                phoneGrid.appendChild(card);
+            });
+            
+            // Reinicializar iconos de Lucide
+            lucide.createIcons();
+        }
+
+        // Manejo de Filtros
+        filterBtns.forEach(btn => {
+            btn.addEventListener('click', () => {
+                // UI de botones
+                filterBtns.forEach(b => b.classList.remove('active'));
+                btn.classList.add('active');
+                
+                // Renderizado
+                renderPhones(btn.dataset.brand);
+            });
+        });
+
+        // Inicialización
+        document.addEventListener('DOMContentLoaded', () => {
+            renderPhones();
+            lucide.createIcons();
+        });
+    </script>
+</body>
+</html>
